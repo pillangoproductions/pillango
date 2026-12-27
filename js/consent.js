@@ -1,4 +1,4 @@
-/* Cookie consent, Google Analytics and YouTube previews.
+/* Cookie consent and Google Analytics.
    Nothing from Google loads until the visitor presses "Accept all".
    To switch analytics on, put the GA4 Measurement ID below (e.g. "G-ABC123XYZ"). */
 (function () {
@@ -62,7 +62,7 @@
     banner.setAttribute("role", "dialog");
     banner.setAttribute("aria-label", "Cookie settings");
     banner.innerHTML =
-      '<p>We use cookies for anonymous visitor statistics (Google Analytics) and to show YouTube previews — only if you agree. ' +
+      '<p>We use cookies for anonymous visitor statistics (Google Analytics) — only if you agree. ' +
       'Necessary storage is always on. <a href="/cookies">Cookie policy</a></p>' +
       '<div class="cookie-bar-btns">' +
       '<button type="button" class="btn" data-consent="all">Accept all</button>' +

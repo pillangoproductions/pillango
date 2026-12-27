@@ -47,23 +47,21 @@ svg { width: 1.25rem; height: 1.25rem; flex: none; }
 .title-font, .modal h3, .about-title { font-family: "Bebas Neue", Impact, sans-serif; font-weight: 400; letter-spacing: 0.01em; line-height: 1; }
 
 /* ---------- sound ---------- */
-.sound-ask { position: fixed; inset: 0; z-index: 150; display: grid; place-items: center; padding: 1rem; background: rgba(0, 0, 0, 0.86); transition: opacity 0.4s; }
-.sound-ask.is-gone { opacity: 0; pointer-events: none; }
-.sound-box { width: min(100%, 22rem); padding: 2rem; text-align: center; background: #111; border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 30px 60px -20px #000; }
 .kicker, .eyebrow { font-size: 0.66rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--dim); }
-.sound-box h2 { font-weight: 500; font-size: 1.5rem; margin: 0.4rem 0; }
-.sound-box p:not(.kicker) { color: var(--dim); font-size: 0.88rem; }
-.sound-btns { display: flex; gap: 0.8rem; justify-content: center; margin-top: 1.6rem; }
 .btn-light, .btn-ghost { padding: 0.6rem 1.4rem; border-radius: 4px; font-size: 0.85rem; font-weight: 500; transition: background 0.3s; }
 .btn-light { background: var(--ink); color: #000; }
 .btn-light:hover { background: rgba(245, 245, 245, 0.85); }
 .btn-ghost { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.2); }
 .btn-ghost:hover { background: rgba(255, 255, 255, 0.16); }
-.sound-toggle { position: fixed; z-index: 90; right: 1rem; bottom: 1rem; width: 2.6rem; height: 2.6rem; border-radius: 50%; display: grid; place-items: center; background: rgba(0, 0, 0, 0.65); border: 1px solid rgba(255, 255, 255, 0.18); transition: border-color 0.3s, box-shadow 0.3s; }
-.sound-toggle:hover { border-color: rgba(var(--glow), 0.7); box-shadow: 0 8px 20px -10px rgba(var(--glow), 0.9); }
-.sound-toggle svg { width: 1.05rem; height: 1.05rem; }
+.sound-toggle { position: fixed; z-index: 90; right: 1.2rem; bottom: 1.2rem; display: flex; align-items: center; gap: 0.55rem; padding: 0.7rem 1.1rem 0.7rem 0.9rem; border-radius: 999px; background: rgba(0, 0, 0, 0.72); border: 1px solid rgba(255, 255, 255, 0.28); color: var(--ink); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.04em; backdrop-filter: blur(6px); transition: border-color 0.3s, box-shadow 0.3s, background 0.3s; }
+.sound-toggle:hover, .sound-toggle:focus-visible { border-color: rgba(var(--glow), 0.8); box-shadow: 0 10px 24px -12px rgba(var(--glow), 0.95); background: rgba(0, 0, 0, 0.85); }
+.sound-toggle svg { width: 1.15rem; height: 1.15rem; flex: none; }
 .sound-toggle .on, .sound-toggle.is-on .off { display: none; }
 .sound-toggle.is-on .on { display: block; }
+/* waiting for the browser to allow sound: a soft pulse until the first tap */
+.sound-toggle.is-waiting { animation: hs-pulse 1.8s ease-in-out infinite; }
+@keyframes hs-pulse { 50% { box-shadow: 0 0 0 6px rgba(var(--glow), 0.18); border-color: rgba(var(--glow), 0.7); } }
+@media (prefers-reduced-motion: reduce) { .sound-toggle.is-waiting { animation: none; } }
 
 /* ---------- top bar ---------- */
 .top { position: fixed; inset: 0 0 auto; z-index: 80; display: flex; align-items: center; gap: 2rem; padding: 1rem var(--pad); background: linear-gradient(to bottom, rgba(0, 0, 0, 0.92), rgba(0, 0, 0, 0.55) 60%, transparent); transition: background 0.4s; }

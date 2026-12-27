@@ -13,29 +13,54 @@
   var ICON_DOWN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>';
   var CONF = '<p class="confidential">Confidential · Pillango Productions · Do not distribute</p>';
 
-  /* ---------- soundtrack ---------- */
+  /* ---------- soundtrack ----------
+     On by default: it starts as the page opens. Browsers that block
+     sound until the visitor interacts start it on the first tap, click
+     or key press instead. The button bottom right turns it off (and the
+     choice is remembered for the next visit). */
   var audio = document.getElementById("hs-audio");
-  var ask = document.getElementById("sound-ask");
   var toggle = document.getElementById("sound-toggle");
-  function setOn(on) {
-    toggle.classList.toggle("is-on", on);
-    toggle.setAttribute("aria-label", on ? "Mute soundtrack" : "Play soundtrack");
+  var label = toggle.querySelector(".lbl");
+  var KEY = "hs-sound";
+  var wanted = true, fade = null;
+  try { wanted = localStorage.getItem(KEY) !== "off"; } catch (e) {}
+  function soundState(state) {          // "on" | "off" | "waiting"
+    toggle.classList.toggle("is-on", state === "on");
+    toggle.classList.toggle("is-waiting", state === "waiting");
+    toggle.setAttribute("aria-pressed", state === "on" ? "true" : "false");
+    toggle.setAttribute("aria-label", state === "on" ? "Turn sound off" : "Turn sound on");
+    label.textContent = state === "on" ? "Sound on" : state === "waiting" ? "Tap for sound" : "Sound off";
+  }
+  function fadeTo(target, ms, done) {
+    clearInterval(fade);
+    var start = audio.volume, t0 = Date.now();
+    fade = setInterval(function () {
+      var k = Math.min(1, (Date.now() - t0) / ms);
+      audio.volume = start + (target - start) * k;
+      if (k === 1) { clearInterval(fade); if (done) done(); }
+    }, 40);
   }
   function play() {
-    audio.volume = 0.5;
+    audio.volume = 0;
     var p = audio.play();
-    if (p && p.then) p.then(function () { setOn(true); }).catch(function () { setOn(false); });
-    else setOn(true);
+    var ok = function () { soundState("on"); fadeTo(0.5, 2500); unlisten(); };
+    var blocked = function () { soundState("waiting"); listen(); };
+    if (p && p.then) p.then(ok, blocked); else ok();
   }
-  function stop() { audio.pause(); setOn(false); }
-  ask.addEventListener("click", function (e) {
-    var b = e.target.closest("[data-sound]");
-    if (!b) return;
-    ask.classList.add("is-gone");
-    setTimeout(function () { ask.hidden = true; }, 450);
-    if (b.getAttribute("data-sound") === "on") play();
+  function stop() { fadeTo(0, 400, function () { audio.pause(); }); soundState("off"); unlisten(); }
+  function firstTouch(e) {
+    if (e.target.closest && e.target.closest("#sound-toggle")) return;
+    if (wanted && audio.paused) play();
+  }
+  var EVENTS = ["pointerdown", "keydown", "touchend"];
+  function listen() { EVENTS.forEach(function (n) { document.addEventListener(n, firstTouch, true); }); }
+  function unlisten() { EVENTS.forEach(function (n) { document.removeEventListener(n, firstTouch, true); }); }
+  toggle.addEventListener("click", function () {
+    wanted = audio.paused || toggle.classList.contains("is-waiting");
+    try { localStorage.setItem(KEY, wanted ? "on" : "off"); } catch (e) {}
+    if (wanted) play(); else stop();
   });
-  toggle.addEventListener("click", function () { if (audio.paused) play(); else stop(); });
+  if (wanted) play(); else soundState("off");
 
   /* ---------- top bar: solid once past the hero, current section lit ---------- */
   var top = document.getElementById("top");

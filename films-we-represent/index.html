@@ -27,8 +27,8 @@
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/cormorantgaramond-normal-300-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/outfit-normal-300-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/fonts.css?v=30">
-<link rel="stylesheet" href="/css/style.css?v=30">
+<link rel="stylesheet" href="/css/fonts.css?v=31">
+<link rel="stylesheet" href="/css/style.css?v=31">
 <noscript><style>
   .stage{position:relative!important;height:auto!important}
   .layer{position:relative!important;transform:none!important;opacity:1!important;visibility:visible!important;min-height:100svh;pointer-events:auto!important}
@@ -80,55 +80,47 @@
     <li class="box" data-yt="iOTanb1Xz1c">
       <div class="v-frame">
         <button class="v-play" type="button" aria-label="Play video">
-          <img class="wm" src="/assets/img/pillango-logo-900.webp" width="900" height="209" alt="" decoding="async">
+          <img class="v-thumb" src="/assets/img/thumbnails/iOTanb1Xz1c.jpg" width="1280" height="720" alt="" loading="lazy" decoding="async">
         </button>
       </div>
     </li>
     <li class="box" data-yt="NMZqqKtK0WY">
       <div class="v-frame">
         <button class="v-play" type="button" aria-label="Play video">
-          <img class="wm" src="/assets/img/pillango-logo-900.webp" width="900" height="209" alt="" decoding="async">
+          <img class="v-thumb" src="/assets/img/thumbnails/NMZqqKtK0WY.jpg" width="480" height="360" alt="" loading="lazy" decoding="async">
         </button>
       </div>
     </li>
     <li class="box" data-yt="_vAoPw-lgTU">
       <div class="v-frame">
         <button class="v-play" type="button" aria-label="Play video">
-          <img class="wm" src="/assets/img/pillango-logo-900.webp" width="900" height="209" alt="" decoding="async">
+          <img class="v-thumb" src="/assets/img/thumbnails/_vAoPw-lgTU.jpg" width="1280" height="720" alt="" loading="lazy" decoding="async">
         </button>
       </div>
     </li>
     <li class="box" data-yt="bPG_rS31Ry4">
       <div class="v-frame">
         <button class="v-play" type="button" aria-label="Play video">
-          <img class="wm" src="/assets/img/pillango-logo-900.webp" width="900" height="209" alt="" decoding="async">
+          <img class="v-thumb" src="/assets/img/thumbnails/bPG_rS31Ry4.jpg" width="1280" height="720" alt="" loading="lazy" decoding="async">
         </button>
       </div>
     </li>
     <li class="box" data-yt="9T3MSkPIz40">
       <div class="v-frame">
         <button class="v-play" type="button" aria-label="Play video">
-          <img class="wm" src="/assets/img/pillango-logo-900.webp" width="900" height="209" alt="" decoding="async">
+          <img class="v-thumb" src="/assets/img/thumbnails/9T3MSkPIz40.jpg" width="1280" height="720" alt="" loading="lazy" decoding="async">
         </button>
       </div>
     </li>
   </ul>
 
-  <p class="v-note">Videos play from YouTube in privacy-enhanced mode. Nothing loads from YouTube until you press play or accept cookies — <button type="button" data-consent-open>cookie settings</button>.</p>
+  <p class="v-note">Videos play from YouTube in privacy-enhanced mode. Nothing loads from YouTube until you press play.</p>
 
   <div class="btn-row"><a class="btn" href="/contact?topic=sales">Talk to us about representing your film</a></div>
 </main>
 <script>
 (function () {
   "use strict";
-  function thumbs(on) {
-    document.querySelectorAll(".video-grid [data-yt] .v-play").forEach(function (b) {
-      var id = b.closest("[data-yt]").getAttribute("data-yt");
-      b.style.backgroundImage = on ? "url(https://i.ytimg.com/vi/" + id + "/hqdefault.jpg)" : "";
-      b.classList.toggle("has-thumb", on);
-    });
-  }
-  document.addEventListener("pillango:consent", function (e) { thumbs(e.detail.all); });
   document.addEventListener("click", function (e) {
     var b = e.target.closest(".v-play");
     if (!b) return;
@@ -148,7 +140,7 @@
 </footer>
 </div>
 <div class="grain" aria-hidden="true"></div>
-<script src="/js/main.js?v=30"></script>
-<script src="/js/consent.js?v=30"></script>
+<script src="/js/main.js?v=31"></script>
+<script src="/js/consent.js?v=31"></script>
 </body>
 </html>
